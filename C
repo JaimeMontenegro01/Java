@@ -1,0 +1,70 @@
+#include <stdio.h>
+#include <stdlib.h>
+#include <time.h>
+
+int main() {
+    int filas, columnas;
+
+    // Pedir dimensiones al usuario
+    printf("Ingresa el numero de filas: ");
+    scanf("%d", &filas);
+    printf("Ingresa el numero de columnas: ");
+    scanf("%d", &columnas);
+
+    if (filas <= 0 || columnas <= 0) {
+        printf("Las dimensiones deben ser mayores a 0.\n");
+        return 1;
+    }
+
+    // Reservar memoria dinámica
+    int **matriz = (int **)malloc(filas * sizeof(int *));
+    for (int i = 0; i < filas; i++) {
+        matriz[i] = (int *)malloc(columnas * sizeof(int));
+    }
+
+    srand((unsigned int)time(NULL));
+
+    // Llenar la matriz con números del 1 al 9
+    for (int i = 0; i < filas; i++) {
+        for (int j = 0; j < columnas; j++) {
+            matriz[i][j] = (rand() % 9) + 1;
+        }
+    }
+
+    // 1. Medir tiempo TOTAL de recorrido por FILAS
+    clock_t inicio_filas = clock();
+    printf("\n--- MATRIZ POR FILAS ---\n");
+    for (int i = 0; i < filas; i++) {
+        for (int j = 0; j < columnas; j++) {
+            printf("%d ", matriz[i][j]);
+        }
+        printf("\n");
+    }
+    clock_t fin_filas = clock();
+    double tiempo_total_filas = (double)(fin_filas - inicio_filas) / CLOCKS_PER_SEC;
+
+    // 2. Medir tiempo TOTAL de recorrido por COLUMNAS
+    clock_t inicio_columnas = clock();
+    printf("\n--- MATRIZ POR COLUMNAS ---\n");
+    for (int j = 0; j < columnas; j++) {
+        for (int i = 0; i < filas; i++) {
+            printf("%d ", matriz[i][j]);
+        }
+        printf("\n");
+    }
+    clock_t fin_columnas = clock();
+    double tiempo_total_columnas = (double)(fin_columnas - inicio_columnas) / CLOCKS_PER_SEC;
+
+    // Mostrar resultados
+    printf("\n--- RESULTADOS DE TIEMPO ---\n");
+    printf("Tiempo total recorriendo por filas:    %.6f segundos\n", tiempo_total_filas);
+    printf("Tiempo total recorriendo por columnas: %.6f segundos\n", tiempo_total_columnas);
+
+    // Liberar memoria
+    for (int i = 0; i < filas; i++) {
+        free(matriz[i]);
+    }
+    free(matriz);
+
+    return 0;
+}
